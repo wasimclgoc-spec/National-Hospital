@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="National Hospital Faisalabad – Your Health Our Priority. Expert doctors, 24/7 emergency care, modern facilities." />
+  <title><%= title %> | National Hospital Faisalabad</title>
+
+  <!-- Google Fonts – Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNavbar">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <div class="brand-icon">
+          <i class="bi bi-hospital-fill fs-4"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">National Hospital</span>
+          <span class="brand-city">Faisalabad</span>
+        </div>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navbarMain"
+              aria-controls="navbarMain" aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'home' ? 'active' : '' %>" href="/">
+              <i class="bi bi-house-door me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'about' ? 'active' : '' %>" href="/about">
+              <i class="bi bi-info-circle me-1"></i>About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'doctors' ? 'active' : '' %>" href="/doctors">
+              <i class="bi bi-person-badge me-1"></i>Doctors
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'services' ? 'active' : '' %>" href="/services">
+              <i class="bi bi-grid me-1"></i>Services
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'contact' ? 'active' : '' %>" href="/contact">
+              <i class="bi bi-telephone me-1"></i>Contact
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-appointment" href="/appointment">
+              <i class="bi bi-calendar-check me-1"></i>Appointment
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- ══════════════════════════ END NAVBAR ══════════════════════════════── -->
+
+  <!-- ═══════════════════════════ MAIN CONTENT ═════════════════════════════ -->
+  <main>
+    <%- body %>
+  </main>
+  <!-- ══════════════════════════ END MAIN CONTENT ═══════════════════════── -->
+
+  <!-- ════════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- About Column -->
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-brand d-flex align-items-center gap-2 mb-3">
+              <div class="brand-icon-sm">
+                <i class="bi bi-hospital-fill fs-5"></i>
+              </div>
+              <div>
+                <div class="fw-700 text-white fs-5">National Hospital</div>
+                <div class="text-green-light small">Faisalabad</div>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Providing compassionate, world-class healthcare to the people of Faisalabad and beyond since 2009.
+              Your health is our highest priority.
+            </p>
+            <div class="social-links d-flex gap-2 mt-3">
+              <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="https://wa.me/923001234567" class="social-btn whatsapp-social" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 col-6">
+            <h6 class="footer-heading">Quick Links</h6>
+            <ul class="footer-links">
+              <li><a href="/"><i class="bi bi-chevron-right"></i>Home</a></li>
+              <li><a href="/about"><i class="bi bi-chevron-right"></i>About Us</a></li>
+              <li><a href="/doctors"><i class="bi bi-chevron-right"></i>Our Doctors</a></li>
+              <li><a href="/services"><i class="bi bi-chevron-right"></i>Services</a></li>
+              <li><a href="/appointment"><i class="bi bi-chevron-right"></i>Appointment</a></li>
+              <li><a href="/contact"><i class="bi bi-chevron-right"></i>Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div class="col-lg-2 col-md-6 col-6">
+            <h6 class="footer-heading">Services</h6>
+            <ul class="footer-links">
+              <li><a href="/services"><i class="bi bi-chevron-right"></i>Emergency Care</a></li>
+              <li><a href="/services"><i class="bi bi-chevron-right"></i>OPD</a></li>
+              <li><a href="/services"><i class="bi bi-chevron-right"></i>Laboratory</a></li>
+              <li><a href="/services"><i class="bi bi-chevron-right"></i>Radiology</a></li>
+              <li><a href="/services"><i class="bi bi-chevron-right"></i>ICU / CCU</a></li>
+              <li><a href="/services"><i class="bi bi-chevron-right"></i>Surgery</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-lg-4 col-md-6">
+            <h6 class="footer-heading">Contact Us</h6>
+            <ul class="footer-contact-list">
+              <li>
+                <i class="bi bi-geo-alt-fill text-green-light"></i>
+                <span>Canal Road, Faisalabad, Punjab, Pakistan</span>
+              </li>
+              <li>
+                <i class="bi bi-telephone-fill text-green-light"></i>
+                <a href="tel:041XXXXXXX">041-XXXXXXX</a>
+              </li>
+              <li>
+                <i class="bi bi-phone-fill text-green-light"></i>
+                <a href="tel:+923001234567">+92 300 1234567</a>
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill text-green-light"></i>
+                <a href="mailto:info@nationalhospital.pk">info@nationalhospital.pk</a>
+              </li>
+              <li>
+                <i class="bi bi-clock-fill text-green-light"></i>
+                <span>Emergency: Open 24 / 7</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="mb-0">&copy; <%= new Date().getFullYear() %> National Hospital Faisalabad. All rights reserved.</p>
+        <p class="mb-0 text-muted small">Designed with <i class="bi bi-heart-fill text-danger"></i> for better healthcare</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ════════════════════════════ END FOOTER ═══════════════════════════════ -->
+
+  <!-- ════════════════════ WHATSAPP FLOATING BUTTON ═════════════════════════ -->
+  <a href="https://wa.me/923001234567"
+     class="whatsapp-float d-flex align-items-center justify-content-center"
+     target="_blank" rel="noopener noreferrer"
+     title="Chat with us on WhatsApp"
+     aria-label="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+  </a>
+  <!-- ═══════════════════════════ END WHATSAPP ═══════════════════════════── -->
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

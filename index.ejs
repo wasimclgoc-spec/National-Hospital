@@ -1,0 +1,341 @@
+<%- include('layout', { body: `
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════════════ -->
+<section class="hero-section d-flex align-items-center" id="hero">
+  <div class="hero-overlay"></div>
+  <div class="container position-relative z-1">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-badge mb-3 animate-fadeInUp">
+          <i class="bi bi-shield-check me-2"></i>Trusted Healthcare Since 2009
+        </div>
+        <h1 class="hero-title animate-fadeInUp delay-1">
+          National Hospital<br><span class="text-green-accent">Faisalabad</span>
+        </h1>
+        <p class="hero-subtitle animate-fadeInUp delay-2">
+          Your Health Our Priority
+        </p>
+        <p class="hero-urdu animate-fadeInUp delay-2">
+          <i class="bi bi-translate me-2 opacity-75"></i>Aapki Sehat Hamari Zimmedari
+        </p>
+
+        <div class="hero-emergency animate-fadeInUp delay-3">
+          <i class="bi bi-telephone-fill me-2 text-danger"></i>
+          <span>Emergency 24/7:</span>
+          <strong><a href="tel:041XXXXXXX" class="text-white ms-1">041-XXXXXXX</a></strong>
+        </div>
+
+        <div class="hero-buttons d-flex flex-wrap gap-3 mt-4 animate-fadeInUp delay-4">
+          <a href="/appointment" class="btn btn-hero-primary">
+            <i class="bi bi-calendar-check me-2"></i>Book Appointment
+          </a>
+          <a href="tel:041XXXXXXX" class="btn btn-hero-outline">
+            <i class="bi bi-telephone-fill me-2 text-danger"></i>Emergency Call
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Info Cards -->
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="hero-info-panel animate-fadeInRight">
+          <div class="info-card-item">
+            <i class="bi bi-clock-fill text-green-accent fs-4"></i>
+            <div>
+              <strong>Open 24 Hours</strong>
+              <span>Emergency &amp; OPD services available</span>
+            </div>
+          </div>
+          <div class="info-card-item">
+            <i class="bi bi-award-fill text-green-accent fs-4"></i>
+            <div>
+              <strong>ISO Certified</strong>
+              <span>Internationally accredited facility</span>
+            </div>
+          </div>
+          <div class="info-card-item">
+            <i class="bi bi-people-fill text-green-accent fs-4"></i>
+            <div>
+              <strong>Expert Team</strong>
+              <span>20+ specialist doctors on board</span>
+            </div>
+          </div>
+          <div class="info-card-item">
+            <i class="bi bi-geo-alt-fill text-green-accent fs-4"></i>
+            <div>
+              <strong>Canal Road, Faisalabad</strong>
+              <span>Easily accessible location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <a href="#stats" class="scroll-down-btn" aria-label="Scroll down">
+      <i class="bi bi-chevron-double-down"></i>
+    </a>
+  </div>
+</section>
+<!-- ════════════════════════════ END HERO ════════════════════════════════════ -->
+
+<!-- ══════════════════════════ STATS COUNTER ════════════════════════════════ -->
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="row g-0 stats-row">
+      <div class="col-md-4">
+        <div class="stat-item text-center">
+          <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+          <div class="stat-number" data-target="500">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Happy Patients</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-item text-center border-x">
+          <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+          <div class="stat-number" data-target="20">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Expert Doctors</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-item text-center">
+          <div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div>
+          <div class="stat-number" data-target="15">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Years of Service</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ════════════════════════════ END STATS ═══════════════════════════════════ -->
+
+<!-- ═══════════════════════ HIGHLIGHT CARDS ══════════════════════════════════ -->
+<section class="highlights-section py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-lg-4 col-md-6">
+        <div class="highlight-card card-emergency">
+          <div class="highlight-icon">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <h4>Emergency 24/7</h4>
+          <p>Round-the-clock emergency services with dedicated trauma teams, ambulance support, and rapid stabilisation units ready to respond instantly.</p>
+          <a href="tel:041XXXXXXX" class="highlight-link">
+            Call Emergency <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="highlight-card card-doctors">
+          <div class="highlight-icon">
+            <i class="bi bi-person-check-fill"></i>
+          </div>
+          <h4>Expert Doctors</h4>
+          <p>Our panel of 20+ highly qualified specialists covers all major medical disciplines, providing world-class diagnosis and personalised treatment.</p>
+          <a href="/doctors" class="highlight-link">
+            Meet Our Doctors <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="highlight-card card-lab">
+          <div class="highlight-icon">
+            <i class="bi bi-microscope"></i>
+          </div>
+          <h4>Modern Laboratory</h4>
+          <p>State-of-the-art diagnostic laboratory with advanced equipment delivering precise, rapid results for all pathology, radiology, and imaging needs.</p>
+          <a href="/services" class="highlight-link">
+            View Services <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ═════════════════════════ END HIGHLIGHTS ═════════════════════════════════ -->
+
+<!-- ═══════════════════════ SERVICES PREVIEW ═════════════════════════════════ -->
+<section class="services-preview-section py-5 bg-light-green" id="services-preview">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Our Medical Services</h2>
+      <p class="section-desc">Comprehensive healthcare solutions under one roof, delivered with compassion and excellence.</p>
+    </div>
+
+    <div class="row g-4">
+      <% services.forEach(function(service) { %>
+      <div class="col-lg-3 col-md-6">
+        <div class="service-card">
+          <div class="service-icon-wrap text-<%= service.color %>">
+            <i class="bi <%= service.icon %>"></i>
+          </div>
+          <h5><%= service.title %></h5>
+          <p><%= service.description %></p>
+          <a href="/services" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/services" class="btn btn-main-outline">
+        <i class="bi bi-grid me-2"></i>View All Services
+      </a>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════ END SERVICES PREVIEW ═══════════════════════════════ -->
+
+<!-- ════════════════════════ FEATURED DOCTORS ════════════════════════════════ -->
+<section class="featured-doctors-section py-5" id="featured-doctors">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-tag">Medical Team</span>
+      <h2 class="section-title">Meet Our Specialists</h2>
+      <p class="section-desc">Experienced, compassionate doctors committed to your well-being.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <% doctors.forEach(function(doc) { %>
+      <div class="col-lg-4 col-md-6">
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="<%= doc.avatar %>" alt="<%= doc.name %>" class="doctor-img" loading="lazy" />
+            <div class="doctor-badge"><i class="bi bi-patch-check-fill"></i></div>
+          </div>
+          <div class="doctor-info">
+            <h5><%= doc.name %></h5>
+            <span class="doctor-specialty"><%= doc.specialty %></span>
+            <div class="doctor-meta d-flex justify-content-between mt-3">
+              <span class="meta-fee"><i class="bi bi-currency-exchange me-1"></i><%= doc.fee %></span>
+              <span class="meta-exp"><i class="bi bi-clock me-1"></i><%= doc.experience %></span>
+            </div>
+            <div class="doctor-schedule mt-2">
+              <i class="bi bi-calendar3 me-1 text-green-primary"></i>
+              <small><%= doc.schedule %></small>
+            </div>
+            <a href="/appointment" class="btn btn-doctor-book mt-3 w-100">
+              <i class="bi bi-calendar-check me-1"></i>Book Appointment
+            </a>
+          </div>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/doctors" class="btn btn-main-outline">
+        <i class="bi bi-people me-2"></i>View All Doctors
+      </a>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════ END FEATURED DOCTORS ═══════════════════════════════ -->
+
+<!-- ═════════════════════ WHY CHOOSE US ══════════════════════════════════════ -->
+<section class="why-section py-5" id="why-us">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="why-image-block">
+          <div class="why-image-placeholder">
+            <i class="bi bi-hospital-fill"></i>
+            <span>National Hospital Faisalabad</span>
+          </div>
+          <div class="why-badge-overlay">
+            <i class="bi bi-award-fill me-2"></i>ISO 9001:2015 Certified
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="section-header mb-4">
+          <span class="section-tag">Why Us</span>
+          <h2 class="section-title">Why Choose National Hospital?</h2>
+          <p class="section-desc">We combine medical excellence with compassionate care to deliver the best healthcare experience in Faisalabad.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6">
+            <div class="why-point">
+              <div class="why-point-icon"><i class="bi bi-patch-check-fill"></i></div>
+              <div>
+                <h6>Qualified Specialists</h6>
+                <p>All our doctors are PMDC registered with extensive national and international training.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="why-point">
+              <div class="why-point-icon"><i class="bi bi-shield-plus"></i></div>
+              <div>
+                <h6>Modern Equipment</h6>
+                <p>Latest diagnostic and therapeutic technology for accurate diagnosis and effective treatment.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="why-point">
+              <div class="why-point-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+              <div>
+                <h6>Patient-First Care</h6>
+                <p>Personalised attention, transparent pricing, and empathetic healthcare at every step.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="why-point">
+              <div class="why-point-icon"><i class="bi bi-currency-exchange"></i></div>
+              <div>
+                <h6>Affordable Pricing</h6>
+                <p>High-quality healthcare at reasonable costs with flexible consultation packages available.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 d-flex flex-wrap gap-3">
+          <a href="/appointment" class="btn btn-main-primary">
+            <i class="bi bi-calendar-check me-2"></i>Book Appointment
+          </a>
+          <a href="/about" class="btn btn-main-outline">
+            <i class="bi bi-info-circle me-2"></i>Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ════════════════════════ END WHY CHOOSE US ═══════════════════════════════ -->
+
+<!-- ════════════════════════ APPOINTMENT CTA ═════════════════════════════════ -->
+<section class="cta-section py-5">
+  <div class="container">
+    <div class="cta-box d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+      <div class="cta-text">
+        <h3 class="text-white mb-1">Ready to Book an Appointment?</h3>
+        <p class="text-white opacity-85 mb-0">Our doctors are available 6 days a week. Book your slot today!</p>
+      </div>
+      <div class="cta-actions d-flex flex-wrap gap-3">
+        <a href="/appointment" class="btn btn-cta-white">
+          <i class="bi bi-calendar-check me-2"></i>Book Online
+        </a>
+        <a href="https://wa.me/923001234567" class="btn btn-cta-whatsapp" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp me-2"></i>WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════ END CTA ════════════════════════════════════════ -->
+
+` }) %>

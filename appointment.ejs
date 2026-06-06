@@ -1,0 +1,260 @@
+<%- include('layout', { body: `
+
+<!-- ══════════════════════════ PAGE HERO ═════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active">Book Appointment</li>
+        </ol>
+      </nav>
+      <h1 class="page-hero-title">Book an Appointment</h1>
+      <p class="page-hero-subtitle">Schedule your visit with our specialist doctors in minutes</p>
+    </div>
+  </div>
+</section>
+<!-- ════════════════════════ END PAGE HERO ═══════════════════════════════════ -->
+
+<!-- ═══════════════════════ APPOINTMENT SECTION ══════════════════════════════ -->
+<section class="appointment-section py-5">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- ── FORM COLUMN ─────────────────────────────────────────────────── -->
+      <div class="col-lg-7">
+
+        <!-- Success Alert -->
+        <% if (success) { %>
+        <div class="appt-success-card mb-4" id="successAlert">
+          <div class="success-icon-wrap">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+          <div class="success-text">
+            <h4>Appointment Request Submitted!</h4>
+            <p>
+              Thank you, <strong><%= formData.name %></strong>!
+              Your appointment request with <strong><%= formData.doctor %></strong> has been
+              received. We will contact you on <strong><%= formData.phone %></strong> to confirm.
+            </p>
+            <div class="success-details">
+              <span><i class="bi bi-calendar3 me-1"></i><%= formData.date %></span>
+              <span><i class="bi bi-clock me-1"></i><%= formData.time %></span>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <a href="/appointment" class="btn btn-sm btn-outline-success">
+                <i class="bi bi-plus-circle me-1"></i>Book Another
+              </a>
+              <a href="/" class="btn btn-sm btn-success">
+                <i class="bi bi-house me-1"></i>Back to Home
+              </a>
+            </div>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Appointment Form -->
+        <div class="appt-form-card">
+          <div class="appt-form-header">
+            <i class="bi bi-calendar-check-fill me-2"></i>
+            Fill Appointment Details
+          </div>
+          <div class="appt-form-body">
+            <form action="/appointment" method="POST" id="appointmentForm" novalidate>
+
+              <div class="row g-3">
+                <!-- Patient Name -->
+                <div class="col-md-6">
+                  <label for="name" class="form-label fw-500">
+                    Full Name <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text appt-input-icon">
+                      <i class="bi bi-person-fill"></i>
+                    </span>
+                    <input type="text" class="form-control appt-input" id="name" name="name"
+                           placeholder="Your full name"
+                           value="<%= formData.name || '' %>"
+                           required />
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                  <label for="phone" class="form-label fw-500">
+                    Phone Number <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text appt-input-icon">
+                      <i class="bi bi-telephone-fill"></i>
+                    </span>
+                    <input type="tel" class="form-control appt-input" id="phone" name="phone"
+                           placeholder="03XX-XXXXXXX"
+                           value="<%= formData.phone || '' %>"
+                           required />
+                  </div>
+                </div>
+
+                <!-- Doctor -->
+                <div class="col-md-12">
+                  <label for="doctor" class="form-label fw-500">
+                    Select Doctor <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text appt-input-icon">
+                      <i class="bi bi-person-badge-fill"></i>
+                    </span>
+                    <select class="form-select appt-input" id="doctor" name="doctor" required>
+                      <option value="" disabled <%= !formData.doctor ? 'selected' : '' %>>
+                        -- Choose a Doctor --
+                      </option>
+                      <% doctors.forEach(function(doc) { %>
+                      <option value="<%= doc.name %> (<%= doc.specialty %>)"
+                        <%= formData.doctor === doc.name + ' (' + doc.specialty + ')' ? 'selected' : '' %>>
+                        <%= doc.name %> – <%= doc.specialty %> (<%= doc.fee %>)
+                      </option>
+                      <% }); %>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-6">
+                  <label for="date" class="form-label fw-500">
+                    Preferred Date <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text appt-input-icon">
+                      <i class="bi bi-calendar3"></i>
+                    </span>
+                    <input type="date" class="form-control appt-input" id="date" name="date"
+                           value="<%= formData.date || '' %>"
+                           required />
+                  </div>
+                </div>
+
+                <!-- Time -->
+                <div class="col-md-6">
+                  <label for="time" class="form-label fw-500">
+                    Preferred Time <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text appt-input-icon">
+                      <i class="bi bi-clock-fill"></i>
+                    </span>
+                    <select class="form-select appt-input" id="time" name="time" required>
+                      <option value="" disabled <%= !formData.time ? 'selected' : '' %>>
+                        -- Choose a Time --
+                      </option>
+                      <option value="09:00 AM" <%= formData.time === '09:00 AM' ? 'selected' : '' %>>09:00 AM</option>
+                      <option value="10:00 AM" <%= formData.time === '10:00 AM' ? 'selected' : '' %>>10:00 AM</option>
+                      <option value="11:00 AM" <%= formData.time === '11:00 AM' ? 'selected' : '' %>>11:00 AM</option>
+                      <option value="12:00 PM" <%= formData.time === '12:00 PM' ? 'selected' : '' %>>12:00 PM</option>
+                      <option value="02:00 PM" <%= formData.time === '02:00 PM' ? 'selected' : '' %>>02:00 PM</option>
+                      <option value="03:00 PM" <%= formData.time === '03:00 PM' ? 'selected' : '' %>>03:00 PM</option>
+                      <option value="04:00 PM" <%= formData.time === '04:00 PM' ? 'selected' : '' %>>04:00 PM</option>
+                      <option value="05:00 PM" <%= formData.time === '05:00 PM' ? 'selected' : '' %>>05:00 PM</option>
+                      <option value="06:00 PM" <%= formData.time === '06:00 PM' ? 'selected' : '' %>>06:00 PM</option>
+                      <option value="07:00 PM" <%= formData.time === '07:00 PM' ? 'selected' : '' %>>07:00 PM</option>
+                      <option value="08:00 PM" <%= formData.time === '08:00 PM' ? 'selected' : '' %>>08:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div class="col-12">
+                  <label for="message" class="form-label fw-500">Additional Message</label>
+                  <div class="input-group align-items-start">
+                    <span class="input-group-text appt-input-icon pt-2">
+                      <i class="bi bi-chat-text-fill"></i>
+                    </span>
+                    <textarea class="form-control appt-input" id="message" name="message"
+                              rows="4" placeholder="Briefly describe your symptoms or any special request..."><%= formData.message || '' %></textarea>
+                  </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="col-12 mt-2">
+                  <button type="submit" class="btn btn-submit-appt w-100">
+                    <i class="bi bi-calendar-check me-2"></i>Confirm Appointment Request
+                  </button>
+                  <p class="text-muted text-center mt-2 mb-0">
+                    <small><i class="bi bi-info-circle me-1"></i>Our team will call you within 2 hours to confirm your slot.</small>
+                  </p>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- ── END FORM COLUMN ──────────────────────────────────────────────── -->
+
+      <!-- ── SIDEBAR ─────────────────────────────────────────────────────── -->
+      <div class="col-lg-5">
+
+        <!-- WhatsApp Option -->
+        <div class="wa-book-card mb-4">
+          <div class="wa-book-icon"><i class="bi bi-whatsapp"></i></div>
+          <div class="wa-book-text">
+            <h5>Book via WhatsApp</h5>
+            <p>Prefer to chat? Send us a message on WhatsApp and our team will book your appointment instantly.</p>
+            <a href="https://wa.me/923001234567?text=Hi! I would like to book an appointment."
+               class="btn btn-wa-book w-100" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp me-2"></i>Book via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="appt-contact-card mb-4">
+          <h6 class="appt-contact-title">
+            <i class="bi bi-telephone-fill me-2 text-green-primary"></i>Contact for Appointment
+          </h6>
+          <ul class="appt-contact-list">
+            <li>
+              <i class="bi bi-telephone text-green-primary"></i>
+              <a href="tel:041XXXXXXX">041-XXXXXXX</a>
+            </li>
+            <li>
+              <i class="bi bi-phone text-green-primary"></i>
+              <a href="tel:+923001234567">+92 300 1234567</a>
+            </li>
+            <li>
+              <i class="bi bi-envelope text-green-primary"></i>
+              <a href="mailto:appointments@nationalhospital.pk">appointments@nationalhospital.pk</a>
+            </li>
+            <li>
+              <i class="bi bi-clock text-green-primary"></i>
+              <span>Mon – Sat · 8:00 am – 9:00 pm</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Doctor Quick List -->
+        <div class="appt-doctors-list-card">
+          <h6 class="appt-contact-title">
+            <i class="bi bi-people-fill me-2 text-green-primary"></i>Our Specialists
+          </h6>
+          <% doctors.forEach(function(doc) { %>
+          <div class="appt-doctor-item">
+            <img src="<%= doc.avatar %>" alt="<%= doc.name %>" class="appt-doc-avatar" />
+            <div class="appt-doc-info">
+              <strong><%= doc.name %></strong>
+              <span><%= doc.specialty %></span>
+            </div>
+            <span class="appt-doc-fee"><%= doc.fee %></span>
+          </div>
+          <% }); %>
+        </div>
+
+      </div>
+      <!-- ── END SIDEBAR ─────────────────────────────────────────────────── -->
+
+    </div>
+  </div>
+</section>
+<!-- ════════════════════════ END APPOINTMENT ═════════════════════════════════ -->
+
+` }) %>

@@ -1,0 +1,167 @@
+<%- include('layout', { body: `
+
+<!-- ══════════════════════════ PAGE HERO ═════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active">Our Doctors</li>
+        </ol>
+      </nav>
+      <h1 class="page-hero-title">Our Doctors</h1>
+      <p class="page-hero-subtitle">Expert specialists dedicated to your health and recovery</p>
+    </div>
+  </div>
+</section>
+<!-- ════════════════════════ END PAGE HERO ═══════════════════════════════════ -->
+
+<!-- ═══════════════════════ DOCTOR INTRO ═════════════════════════════════════ -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-tag">Medical Team</span>
+      <h2 class="section-title">Meet Our Specialists</h2>
+      <p class="section-desc">
+        Our panel of PMDC-registered specialists brings together decades of experience across
+        all major medical disciplines, committed to providing you with the highest quality care.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="doctor-filter-tabs d-flex flex-wrap justify-content-center gap-2 mb-5">
+      <button class="filter-tab active" data-filter="all">All Doctors</button>
+      <button class="filter-tab" data-filter="general">General Medicine</button>
+      <button class="filter-tab" data-filter="cardiology">Cardiology</button>
+      <button class="filter-tab" data-filter="gynecology">Gynecology</button>
+      <button class="filter-tab" data-filter="orthopedic">Orthopedic</button>
+      <button class="filter-tab" data-filter="pediatrics">Pediatrics</button>
+      <button class="filter-tab" data-filter="dermatology">Dermatology</button>
+    </div>
+
+    <!-- Doctors Grid -->
+    <div class="row g-4" id="doctorsGrid">
+      <% doctors.forEach(function(doc) { %>
+      <div class="col-lg-4 col-md-6 doctor-item"
+           data-specialty="<%= doc.specialty.toLowerCase().replace(/[^a-z]/g,'') %>">
+        <div class="doctor-card-full">
+          <div class="doctor-card-header">
+            <img src="<%= doc.avatar %>" alt="<%= doc.name %>" class="doctor-avatar" loading="lazy" />
+            <div class="doctor-verified"><i class="bi bi-patch-check-fill"></i> PMDC Verified</div>
+          </div>
+          <div class="doctor-card-body">
+            <h4 class="doctor-name"><%= doc.name %></h4>
+            <p class="doctor-spec-badge"><%= doc.specialty %></p>
+            <p class="doctor-edu"><i class="bi bi-mortarboard me-2 text-green-primary"></i><%= doc.education %></p>
+            <p class="doctor-exp-line"><i class="bi bi-briefcase me-2 text-green-primary"></i><%= doc.experience %></p>
+
+            <div class="divider-line my-3"></div>
+
+            <div class="doctor-details-row">
+              <div class="detail-item">
+                <i class="bi bi-currency-exchange text-green-primary"></i>
+                <div>
+                  <span class="detail-label">Consultation Fee</span>
+                  <span class="detail-value fw-600"><%= doc.fee %></span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="bi bi-calendar3 text-green-primary"></i>
+                <div>
+                  <span class="detail-label">Available</span>
+                  <span class="detail-value fw-600"><%= doc.schedule %></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="doctor-card-actions mt-4 d-flex gap-2">
+              <a href="/appointment?doctor=<%= encodeURIComponent(doc.name) %>"
+                 class="btn btn-doctor-book flex-fill">
+                <i class="bi bi-calendar-check me-1"></i>Book Appointment
+              </a>
+              <a href="https://wa.me/923001234567?text=I want to book an appointment with <%= encodeURIComponent(doc.name) %>"
+                 class="btn btn-doctor-wa"
+                 target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }); %>
+    </div><!-- end doctorsGrid -->
+  </div>
+</section>
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+
+<!-- ════════════════════ OPD TIMINGS TABLE ════════════════════════════════ -->
+<section class="opd-section py-5 bg-light-green">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-tag">Schedule</span>
+      <h2 class="section-title">OPD Timings</h2>
+      <p class="section-desc">Please arrive at least 10 minutes before your scheduled appointment.</p>
+    </div>
+
+    <div class="table-responsive opd-table-wrap">
+      <table class="table opd-table align-middle">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Specialty</th>
+            <th>Days</th>
+            <th>Timing</th>
+            <th>Fee</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% doctors.forEach(function(doc) { %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <img src="<%= doc.avatar %>" alt="<%= doc.name %>" class="opd-avatar" />
+                <span class="fw-500"><%= doc.name %></span>
+              </div>
+            </td>
+            <td><span class="badge bg-green-soft text-green-primary"><%= doc.specialty %></span></td>
+            <td><%= doc.schedule.split('·')[0].trim() %></td>
+            <td><%= doc.schedule.split('·')[1] ? doc.schedule.split('·')[1].trim() : '–' %></td>
+            <td class="fw-600 text-green-primary"><%= doc.fee %></td>
+            <td>
+              <a href="/appointment" class="btn btn-sm btn-doctor-book">
+                <i class="bi bi-calendar-check me-1"></i>Book
+              </a>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- ════════════════════════ END OPD TIMINGS ═════════════════════════════ -->
+
+<!-- ════════════════════════ APPOINTMENT CTA ════════════════════════════ -->
+<section class="cta-section py-5">
+  <div class="container">
+    <div class="cta-box d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+      <div class="cta-text">
+        <h3 class="text-white mb-1">Book Your Appointment Today</h3>
+        <p class="text-white opacity-85 mb-0">Choose your preferred doctor and book online in seconds.</p>
+      </div>
+      <div class="cta-actions d-flex flex-wrap gap-3">
+        <a href="/appointment" class="btn btn-cta-white">
+          <i class="bi bi-calendar-check me-2"></i>Book Online
+        </a>
+        <a href="https://wa.me/923001234567" class="btn btn-cta-whatsapp" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp me-2"></i>WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════ END CTA ════════════════════════════════════ -->
+
+` }) %>

@@ -1,0 +1,256 @@
+<%- include('layout', { body: `
+
+<!-- ══════════════════════════ PAGE HERO ═════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active">Our Services</li>
+        </ol>
+      </nav>
+      <h1 class="page-hero-title">Our Services</h1>
+      <p class="page-hero-subtitle">Comprehensive medical care under one roof</p>
+    </div>
+  </div>
+</section>
+<!-- ════════════════════════ END PAGE HERO ═══════════════════════════════════ -->
+
+<!-- ═════════════════════════ SERVICES GRID ══════════════════════════════════ -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">All Medical Services</h2>
+      <p class="section-desc">
+        National Hospital Faisalabad provides a full spectrum of healthcare services,
+        equipped with modern technology and staffed by compassionate professionals.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <% services.forEach(function(service, i) { %>
+      <div class="col-lg-3 col-md-6">
+        <div class="service-full-card">
+          <div class="service-full-icon service-icon-<%= service.color %>">
+            <i class="bi <%= service.icon %>"></i>
+          </div>
+          <h5><%= service.title %></h5>
+          <p><%= service.description %></p>
+          <a href="/appointment" class="service-book-btn">
+            Book Now <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<!-- ═════════════════════════ END SERVICES GRID ═══════════════════════════════ -->
+
+<!-- ═══════════════════════ EMERGENCY BANNER ══════════════════════════════════ -->
+<section class="emergency-banner py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <div class="d-flex align-items-center gap-4">
+          <div class="emerg-pulse-icon">
+            <i class="bi bi-lightning-charge-fill fs-2 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-white mb-1">24 / 7 Emergency Services</h3>
+            <p class="text-white opacity-85 mb-0">
+              Our emergency department is open around the clock with dedicated trauma teams,
+              ambulances, and fully equipped resuscitation rooms ready to respond instantly.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="tel:041XXXXXXX" class="btn btn-emergency-call me-2">
+          <i class="bi bi-telephone-fill me-2"></i>Call Emergency
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════════ END EMERGENCY BANNER ══════════════════════════════ -->
+
+<!-- ═══════════════════════ SERVICE DETAILS ACCORDION ═════════════════════════ -->
+<section class="py-5 bg-light-green">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-tag">Details</span>
+      <h2 class="section-title">Service Details</h2>
+      <p class="section-desc">Learn more about each service we provide.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="accordion service-accordion" id="accordionLeft">
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc1">
+                <i class="bi bi-hospital me-3 text-danger"></i> Emergency Care
+              </button>
+            </h2>
+            <div id="svc1" class="accordion-collapse collapse show" data-bs-parent="#accordionLeft">
+              <div class="accordion-body">
+                Our A&amp;E department operates 24/7 with board-certified emergency physicians,
+                advanced life support equipment, and direct links to ICU, OR, and specialist teams.
+                Trauma bays, cardiac monitoring, and rapid diagnostic services are available
+                around the clock to handle any medical emergency.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc2">
+                <i class="bi bi-person-badge me-3 text-primary"></i> OPD Services
+              </button>
+            </h2>
+            <div id="svc2" class="accordion-collapse collapse" data-bs-parent="#accordionLeft">
+              <div class="accordion-body">
+                Comprehensive outpatient consultations spanning General Medicine, Cardiology,
+                Gynecology, Orthopedics, Pediatrics, Dermatology, and more. Book online
+                or walk in — appointment-based slots are available 6 days a week.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc3">
+                <i class="bi bi-capsule me-3 text-warning"></i> Laboratory
+              </button>
+            </h2>
+            <div id="svc3" class="accordion-collapse collapse" data-bs-parent="#accordionLeft">
+              <div class="accordion-body">
+                Fully automated laboratory providing CBC, LFT, RFT, thyroid panels, cultures,
+                histopathology, microbiology, and serology. STAT results available within hours.
+                Home sample collection also offered. Affiliated with national reference labs.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc4">
+                <i class="bi bi-activity me-3 text-info"></i> Radiology
+              </button>
+            </h2>
+            <div id="svc4" class="accordion-collapse collapse" data-bs-parent="#accordionLeft">
+              <div class="accordion-body">
+                Digital X-Ray, colour Doppler Ultrasound, 3D/4D Obstetric Ultrasound,
+                CT Scan (64-slice), and MRI 1.5T. All imaging interpreted by consultant radiologists
+                with same-day reporting available for urgent cases.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="accordion service-accordion" id="accordionRight">
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc5">
+                <i class="bi bi-bag-plus me-3 text-success"></i> Pharmacy
+              </button>
+            </h2>
+            <div id="svc5" class="accordion-collapse collapse show" data-bs-parent="#accordionRight">
+              <div class="accordion-body">
+                24-hour in-house pharmacy stocking thousands of branded and generic medications,
+                IV fluids, dressings, and surgical supplies. Our clinical pharmacists counsel patients
+                on medication usage, interactions, and adherence.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc6">
+                <i class="bi bi-heart-pulse me-3 text-danger"></i> ICU / CCU
+              </button>
+            </h2>
+            <div id="svc6" class="accordion-collapse collapse" data-bs-parent="#accordionRight">
+              <div class="accordion-body">
+                10-bed Medical ICU and 6-bed Coronary Care Unit with continuous multi-parameter
+                monitoring, ventilators, defibrillators, CRRT, and intra-aortic balloon pump.
+                Staffed by intensivists and CCU nurses round-the-clock.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc7">
+                <i class="bi bi-gender-female me-3 text-pink"></i> Maternity Ward
+              </button>
+            </h2>
+            <div id="svc7" class="accordion-collapse collapse" data-bs-parent="#accordionRight">
+              <div class="accordion-body">
+                Dedicated antenatal, labour, delivery, and postnatal wards managed by consultant
+                gynecologists and trained midwives. Private LDR rooms, neonatal care unit (NICU),
+                and breastfeeding support are provided.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item service-acc-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#svc8">
+                <i class="bi bi-scissors me-3 text-secondary"></i> Surgery
+              </button>
+            </h2>
+            <div id="svc8" class="accordion-collapse collapse" data-bs-parent="#accordionRight">
+              <div class="accordion-body">
+                Three fully equipped operating theatres for general, laparoscopic, orthopedic,
+                and gynecological surgeries. Pre-operative assessment clinics, post-anaesthesia
+                care unit, and a dedicated surgical ward ensure comprehensive peri-operative care.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════ END SERVICE DETAILS ════════════════════════════════ -->
+
+<!-- ════════════════════════ APPOINTMENT CTA ═════════════════════════════════ -->
+<section class="cta-section py-5">
+  <div class="container">
+    <div class="cta-box d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+      <div class="cta-text">
+        <h3 class="text-white mb-1">Need a Consultation?</h3>
+        <p class="text-white opacity-85 mb-0">Book an appointment with our specialist doctors today.</p>
+      </div>
+      <div class="cta-actions d-flex flex-wrap gap-3">
+        <a href="/appointment" class="btn btn-cta-white">
+          <i class="bi bi-calendar-check me-2"></i>Book Appointment
+        </a>
+        <a href="https://wa.me/923001234567" class="btn btn-cta-whatsapp" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp me-2"></i>WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════ END CTA ════════════════════════════════════════ -->
+
+` }) %>
